@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   imports = [
     ./browsers
     ./communication
@@ -6,6 +6,7 @@
     ./kdeconnect.nix
     ./media
     ./productivity
+    ./programs.nix
     ./terminal
   ];
 }
