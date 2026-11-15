@@ -1,4 +1,4 @@
-{ pkgs-unstable, ... }: {
+{ pkgs, ... }: {
   programs.distrobox = {
     enable = true;
     enableSystemdUnit = true;

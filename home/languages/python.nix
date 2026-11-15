@@ -1,6 +1,6 @@
-{pkgs-unstable, ...}: {
-    home.packages = with pkgs-unstable; [
-      basedpyright
-      ruff
-    ];
-  }
+{ pkgs, ... }: {
+  home.packages = with pkgs; [
+    basedpyright
+    ruff
+  ];
+}

@@ -1,6 +1,6 @@
-{pkgs-unstable, ...}: {
+{pkgs, ...}: {
     programs.vesktop = {
       enable = true;
-      package = pkgs-unstable.vesktop;
+      package = pkgs.vesktop;
       };
   }

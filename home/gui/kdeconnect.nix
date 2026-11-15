@@ -1,7 +1,7 @@
-{pkgs-unstable, ...}: {
+{pkgs, ...}: {
   services.kdeconnect = {
     enable = true;
     indicator = true;
-    package = pkgs-unstable.kdePackages.kdeconnect-kde;
+    package = pkgs.kdePackages.kdeconnect-kde;
   };
 }

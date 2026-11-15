@@ -1,6 +1,6 @@
-{ pkgs-unstable, ... }: {
+{ pkgs, ... }: {
   programs.obsidian = {
     enable = true;
-    package = pkgs-unstable.obsidian;
+    package = pkgs.obsidian;
   };
 }

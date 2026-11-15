@@ -1,6 +1,6 @@
-{pkgs-unstable, ...}: {
+{pkgs, ...}: {
     programs.onlyoffice = {
         enable = true;
-        package = pkgs-unstable.onlyoffice-desktopeditors;
+        package = pkgs.onlyoffice-desktopeditors;
     };
   }

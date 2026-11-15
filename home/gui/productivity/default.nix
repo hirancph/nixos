@@ -1,6 +1,6 @@
 { ... }: {
   imports = [
-    ./obsidian.nix
+    #./obsidian.nix
     ./onlyoffice.nix
   ];
 }

@@ -1,6 +1,6 @@
-{ pkgs-unstable, ... }: {
+{ pkgs, ... }: {
   programs.antigravity = {
     enable = true;
-    package = pkgs-unstable.antigravity-ide-fhs;
+    package = pkgs.antigravity-ide-fhs;
   };
 }

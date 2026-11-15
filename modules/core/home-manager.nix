@@ -1,8 +1,9 @@
 {
   inputs,
-  pkgs-unstable,
+  pkgs,
   ...
-}: {
+}:
+{
   imports = [
     inputs.home-manager.nixosModules.home-manager
   ];
@@ -10,10 +11,10 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "backup";
-    extraSpecialArgs = {inherit inputs pkgs-unstable;};
+    extraSpecialArgs = { inherit inputs pkgs; };
     users.hirancph = {
       #xdg.configFile."mimeapps.list".force = true;
-      imports = [../../home];
+      imports = [ ../../home ];
       home.username = "hirancph";
       home.homeDirectory = "/home/hirancph";
       home.stateVersion = "26.05";

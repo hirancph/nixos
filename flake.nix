@@ -3,15 +3,16 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-
-    stylix.url = "github:danth/stylix/release-26.05";
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Home manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -57,20 +58,10 @@
     {
       self,
       nixpkgs,
-      nixpkgs-unstable,
       ...
     }@inputs:
     let
       system = "x86_64-linux";
-      pkgs-unstable = import inputs.nixpkgs-unstable {
-        inherit system;
-        config = {
-          allowUnfree = true;
-          problems.handlers = {
-            "gtk+".broken = "warn";
-          };
-        };
-      };
     in
     {
       nixosConfigurations = {
@@ -79,7 +70,6 @@
           specialArgs = {
             inherit self;
             inherit inputs;
-            inherit pkgs-unstable;
           };
           # Main nixos configuration file
           modules = [

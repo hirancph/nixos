@@ -1,7 +1,7 @@
-{ pkgs-unstable, ... }: {
+{ pkgs, ... }: {
   services.postgresql = {
     enable = true;
-    package = pkgs-unstable.postgresql;
+    package = pkgs.postgresql;
 
     authentication = ''
       local all all trust

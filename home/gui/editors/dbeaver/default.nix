@@ -1,6 +1,6 @@
-{ pkgs-unstable, ... }: {
+{ pkgs, ... }: {
   programs.dbeaver = {
     enable = true;
-    package = pkgs-unstable.dbeaver-bin;
+    package = pkgs.dbeaver-bin;
   };
 }
